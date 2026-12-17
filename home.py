@@ -25,7 +25,7 @@ def home_page():
 
 
     # ----- Profile image file -----
-    profile_image_file_path = "profile.png"       # TODO: Upload your profile image to the same folder as this script and update this if it has a different name
+    profile_image_file_path = "linkedin_profile_image.png"       # TODO: Upload your profile image to the same folder as this script and update this if it has a different name
 
     with open(profile_image_file_path, "rb") as img_file:
         img = "data:image/png;base64," + base64.b64encode(img_file.read()).decode()
@@ -52,17 +52,15 @@ def home_page():
 
     # TODO: Modify and adapt the following lines to your info, you can add or remove some details if you want
     st.write("""
-    - 🧑‍💻 I am a ML Eng that you are doing
+    - 🧑‍💻 I am currently studying a Master in Big Data & Analytics
 
-    - 🛩️ prev: <Previous Experience, Background or Studies>
+    - 🛩️ I did my bachelor in Business Administration and worked for 4 years in Marketing for 2 FMCG companies in Chile
 
-    - ❤️ <Your Passion and/or Interests>
+    - ❤️ I love football and travelling
 
-    - 🤖 <Your Personal Projects>
+    - 🤖 I want to redirect my professional career towards digital product management, combining my business understanding with more sofisticated data skills that I'm developing through the master
 
-    - 🏂 <Your Hobbies>
-
-    - 📫 How to reach me: <Your Email>
+    - 📫 How to reach me: mcoddou@uc.cl
 
     - 🏠 Barcelona
     """)
