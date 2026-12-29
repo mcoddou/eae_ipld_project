@@ -133,7 +133,7 @@ if unique_cities_list is not None and len(selected_cities) > 0:
     
         plt.plot(city_df_period["Date"], city_df_period["AvgTemperatureCelsius"], label=city)                # TODO plot each city line and use the label parameter to set the legend name for each city
 
-    plt.title(f"Temperature Over Time")   # TODO
+    plt.title(f"Temperature in {", ".join(selected_cities)} from {start_date} to {end_date}")   # TODO
     plt.xlabel("Date")  # TODO
     plt.ylabel("Temperature (Cº)")  # TODO
 
@@ -151,9 +151,9 @@ if unique_cities_list is not None and len(selected_cities) > 0:
     for city in selected_cities:
         city_df = temps_df[temps_df["City"] == city]            # TODO: get a dataframe with the rows of the selected city
         city_df_period = city_df[temps_df["Date"] >= start_date][temps_df["Date"] <= end_date]     # TODO: get a dataframe with the rows of the selected city and the selected period of time using the Date column and any of the <, >, <=, >= operators to compare with start_date and end_date
-        plt.hist(city_df_period["AvgTemperatureCelsius"], bins=100, label=city, alpha=0.7)                    # TODO: plot each city histogram in the same plot and use the label parameter to set the legend name for each city 
+        plt.hist(city_df_period["AvgTemperatureCelsius"], bins=50, label=city, alpha=0.7)                    # TODO: plot each city histogram in the same plot and use the label parameter to set the legend name for each city 
 
-    plt.title(f"Temperature Histogram")   # TODO
+    plt.title(f"Temperature Distribution from {start_date} to {end_date}")   # TODO
     plt.xlabel("Temperature (Cº)")  # TODO
     plt.ylabel("Frequency")  # TODO
 
