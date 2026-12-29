@@ -24,7 +24,7 @@ st.divider()
 def load_data():
     data_path = "data/netflix_titles.csv"
 
-    movies_df = None  # TODO: Ex 2.1: Load the dataset using Pandas, use the data_path variable and set the index column to "show_id"
+    movies_df = pd.read_csv(data_path, index_col=0)  # TODO: Ex 2.1: Load the dataset using Pandas, use the data_path variable and set the index column to "show_id"
 
     return movies_df   # a Pandas DataFrame
 
@@ -39,17 +39,28 @@ with st.expander("Check the complete dataset:"):
 # ----- Extracting some basic information from the dataset -----
 
 # TODO: Ex 2.2: What is the min and max release years?
-min_year = None
-max_year = None
+min_year = movies_df["release_year"].min()
+max_year = movies_df["release_year"].max()
 
 # TODO: Ex 2.3: How many director names are missing values (NaN)?
-num_missing_directors = None
+num_missing_directors = movies_df["director"].isna().sum()
 
 # TODO: Ex 2.4: How many different countries are there in the data?
-n_countries = None
+countries_df = movies_df["country"].fillna("Unknown")
+
+unique_countries = []
+for elem in countries_df:
+    list_countries_movie = elem.split(", ")
+    for country in list_countries_movie:
+        if country != "Unknown" and country not in unique_countries:
+            unique_countries.append(country)
+
+n_countries = len(unique_countries)
 
 # TODO: Ex 2.5: How many characters long are on average the title names?
-avg_title_length = None
+movies_df["title_length"] = movies_df["title"].apply(lambda x: len(x))
+
+avg_title_length = movies_df["title_length"].mean()
 
 
 # ----- Displaying the extracted information metrics -----
@@ -75,7 +86,7 @@ year = cols2[0].number_input("Select a year:", min_year, max_year, 2005)
 
 # TODO: Ex 2.6: For a given year, get the Pandas Series of how many movies and series 
 # combined were made by every country, limit it to the top 10 countries.
-top_10_countries = None
+top_10_countries = movies_df[movies_df["release_year"] == year].loc[:, "country"].value_counts().head(10)
 
 # print(top_10_countries)
 if top_10_countries is not None:
@@ -95,13 +106,20 @@ st.write("##")
 st.header("Avg Duration of Movies by Year")
 
 # TODO: Ex 2.7: Make a line chart of the average duration of movies (not TV shows) in minutes for every year across all the years. 
-movies_avg_duration_per_year = None
+only_movies_df = movies_df[movies_df["type"] == "Movie"].copy()
+
+only_movies_df["minutes"] = only_movies_df["duration"].apply(lambda x: int(x.split()[0]))
+
+movies_avg_duration_per_year = only_movies_df.groupby("release_year")["minutes"].mean()
+
 
 if movies_avg_duration_per_year is not None:
     fig = plt.figure(figsize=(9, 6))
 
     # plt.plot(...# TODO: generate the line plot using plt.plot() and the information from movies_avg_duration_per_year (the vertical axes with the minutes value) and its index (the horizontal axes with the years)
-
+    plt.plot(movies_avg_duration_per_year)
+    plt.xlabel("Year")
+    plt.ylabel("Average Duration")
     plt.title("Average Duration of Movies Across Years")
 
     st.pyplot(fig)

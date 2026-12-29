@@ -40,7 +40,7 @@ def home_page():
 
 
     # ----- Personal title or short description -----
-    current_role = "Big Data & Analytics Master Student"   # TODO: Change this
+    current_role = "Big Data & Analytics Master Student."   # TODO: Change this
 
     st.html(f"""<div style="text-align: center;"><h4><i>{current_role}</i></h4></div>""")
 
