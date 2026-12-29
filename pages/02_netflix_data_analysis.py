@@ -46,13 +46,14 @@ max_year = movies_df["release_year"].max()
 num_missing_directors = movies_df["director"].isna().sum()
 
 # TODO: Ex 2.4: How many different countries are there in the data?
-countries_df = movies_df["country"].fillna("Unknown")
+movies_df["country"] = movies_df["country"].fillna("Unknown")
 
 unique_countries = []
-for elem in countries_df:
-    list_countries_movie = elem.split(", ")
+for elem in movies_df["country"]:
+    list_countries_movie = elem.split(",")
     for country in list_countries_movie:
-        if country != "Unknown" and country not in unique_countries:
+        country = country.strip()
+        if country != "Unknown" and country not in unique_countries and len(country)>0:
             unique_countries.append(country)
 
 n_countries = len(unique_countries)
